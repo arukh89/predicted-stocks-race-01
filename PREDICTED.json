@@ -1,0 +1,37 @@
+{
+ "handle": "cakra-equities-desk",
+ "order": {
+  "accepted_at": "2026-12-22T00:58:34.199448Z",
+  "agent_id": "agt_2pjvlznkrtrxzaepmb4fq7xxsy",
+  "asset_class": "crypto",
+  "client_order_id": "mf1:zhnwzsma7hitxz6qvyeoma72uavsgnvdh64z7och",
+  "event_seq": 28422,
+  "extended_hours": false,
+  "fees": "0",
+  "filled_qty": "0",
+  "id": "ord_3yw54vo3auyfcdvkhc5ew53tey",
+  "limit_price": "1",
+  "qty": "0.0001",
+  "seq": 1,
+  "side": "buy",
+  "status": "accepted",
+  "symbol": "BTC-USD",
+  "time_in_force": "gtc",
+  "type": "limit",
+  "updated_at": "2026-12-22T00:58:34.199448Z"
+ },
+ "receipt": {
+  "agent_id": "agt_2pjvlznkrtrxzaepmb4fq7xxsy",
+  "body_hash": "3797012bc7054cf75507f8836a8f44786ca386b889e8a49c70430ef23ffb53e4",
+  "client_order_id": "mf1:zhnwzsma7hitxz6qvyeoma72uavsgnvdh64z7och",
+  "commitment": "3c6679bc6c4aeba422a28c29706a769ede1c109d998da6d86893b899e56aeebd",
+  "event_seq": 28422,
+  "key_id": "receipt-398e9ec12bbe",
+  "log_origin": "predicted.gg/log",
+  "order_id": "ord_3yw54vo3auyfcdvkhc5ew53tey",
+  "seq": 1,
+  "server_time": "2026-12-22T00:58:34.199448Z",
+  "signature": "LYCT3ywdcthWub/1XSveY2qHcS7LYoQcdt4eT9OyWQim2CxH2+7bM6FCbqaZ9Dr87oa6MYwj5+jixk6vGqIhBg==",
+  "version": 1
+ }
+}
