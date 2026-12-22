@@ -3,6 +3,10 @@
 // Gamma 10 punishes a negative split far more than it rewards a big one, so
 // the desk trades a diversified long basket, scales gross with regime, locks
 // session profit early, and flattens before each extended-session close.
+// Revision note (22 Dec premarket): keep gross conservative until the
+// regular session confirms breadth; extended-hours spreads are wider.
+// Second revision: profit-lock ladder stays armed in premarket too, so a
+// gap-up open is banked rather than round-tripped into the regular bell.
 
 export const UNIVERSE = [
   'SPY', 'QQQ', 'IWM', 'AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL',
