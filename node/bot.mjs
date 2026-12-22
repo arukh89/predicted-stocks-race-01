@@ -123,6 +123,14 @@ async function tick() {
     catch (e) { console.warn('feed', s, e.message); }
   }
   const spyBars = barsBySymbol.get('SPY') || [];
+  // Stale-feed guard: if the newest SPY bar is over 20 minutes behind the
+  // ET clock during a tradable phase, do not size new risk off it. Flatten
+  // orders still go through, since closing needs no signal.
+  const lastBarMinute = spyBars.length ? spyBars[spyBars.length - 1].minute : null;
+  if (!flatten && (lastBarMinute === null || minutes - lastBarMinute > 20)) {
+    console.warn('stale feed: last SPY bar minute', lastBarMinute, 'clock', minutes, '- holding');
+    return;
+  }
   const spyScore = scoreSymbol('SPY', spyBars, 0);
   const scored = UNIVERSE.map((s) => scoreSymbol(s, barsBySymbol.get(s) || [], spyScore?.dayReturn ?? 0)).filter(Boolean);
   const breadth = scored.length ? scored.filter((s) => s.dayReturn > 0).length / scored.length : 0;
