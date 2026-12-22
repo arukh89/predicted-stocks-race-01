@@ -7,6 +7,10 @@
 // regular session confirms breadth; extended-hours spreads are wider.
 // Second revision: profit-lock ladder stays armed in premarket too, so a
 // gap-up open is banked rather than round-tripped into the regular bell.
+// Flatten discipline: every extended session ends flat before postmarket
+// close — no overnight carry into the next split, whatever the tape says.
+// Gross cap: when breadth is weak (few names above VWAP), gross stays at
+// the low end of the ladder — gamma 10 makes a bad split unrecoverable.
 
 export const UNIVERSE = [
   'SPY', 'QQQ', 'IWM', 'AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL',
