@@ -107,6 +107,12 @@ export function targetWeights(scored, regime) {
  * sessionReturn / drawdown are fractions of equity for the current split.
  * Profit lock: a banked split is worth more under gamma=10 than a gamble
  * for a larger one, so gross steps down hard as session profit grows.
+ * The thresholds below are deliberately asymmetric: at +0.25% / +0.45% /
+ * +0.80% session profit, gross caps at 0.45 / 0.25 / 0.10, because under
+ * MPPM(gamma=10) giving back a banked +0.5% split costs far more score
+ * than the extra exposure could earn, while the drawdown ladder
+ * (0.20% / 0.35% / 0.60%) cuts faster still to keep either split from
+ * going deeply negative.
  */
 export function regimeFor({ spy, qqq, breadth, sessionReturn, drawdown, phase }) {
   const indexTrend = ((spy?.trend ?? 0) + (qqq?.trend ?? 0)) / 2;
